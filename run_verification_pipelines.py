@@ -1,4 +1,5 @@
 import json
+import os
 import math
 import shutil
 import subprocess
@@ -27,7 +28,7 @@ def main() -> None:
         root / "bns_postmerger_sim" / "verify_layer1_layer2.py",
         root / "gw_coherent_pipeline" / "verify_layer3_et_stacking.py",
     ]
-    gwosc_cache = Path(r"C:\Users\WB\Desktop\NavierStokesMathlib\simulations\cache")
+    gwosc_cache = Path(os.environ.get("GWOSC_CACHE_DIR", r"C:\Users\WB\Desktop\NavierStokesMathlib\simulations\cache"))
     if gwosc_cache.exists():
         scripts.append(root / "gw_coherent_pipeline" / "analyze_gwosc_hdf5_cache.py")
         scripts.append(root / "gw_coherent_pipeline" / "test_bbh_null_and_bns_limits.py")

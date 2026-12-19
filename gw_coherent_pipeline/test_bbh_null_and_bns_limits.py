@@ -1,4 +1,5 @@
 import json
+import os
 import math
 from pathlib import Path
 import numpy as np
@@ -8,7 +9,7 @@ try:
 except ImportError as exc:
     raise SystemExit("Требуется пакет h5py: установите через 'py -m pip install h5py'") from exc
 
-CACHE_DIR = Path(r"C:\Users\WB\Desktop\NavierStokesMathlib\simulations\cache")
+CACHE_DIR = Path(os.environ.get("GWOSC_CACHE_DIR", r"C:\Users\WB\Desktop\NavierStokesMathlib\simulations\cache"))
 
 KNOWN_EVENTS = {
     "1126256640": ("GW150914", "BBH"),
