@@ -1,0 +1,96 @@
+{
+  "n_stacked_et_events": 72,
+  "prior_range_ms2": [
+    0.0,
+    0.0949
+  ],
+  "injected_kappa_ms2": 0.025,
+  "recovered_kappa_map_ms2": 0.024798,
+  "credible_interval_90pct_ms2": [
+    0.017168,
+    0.038151
+  ],
+  "joint_lnB_map_vs_inviscid": 21.5841,
+  "posterior_curve": [
+    {
+      "kappa_ms2": 0.0,
+      "posterior_density": 0.0
+    },
+    {
+      "kappa_ms2": 0.004769,
+      "posterior_density": 0.000666
+    },
+    {
+      "kappa_ms2": 0.009538,
+      "posterior_density": 0.249754
+    },
+    {
+      "kappa_ms2": 0.014307,
+      "posterior_density": 6.924692
+    },
+    {
+      "kappa_ms2": 0.019075,
+      "posterior_density": 36.220956
+    },
+    {
+      "kappa_ms2": 0.023844,
+      "posterior_density": 63.955908
+    },
+    {
+      "kappa_ms2": 0.028613,
+      "posterior_density": 55.293486
+    },
+    {
+      "kappa_ms2": 0.033382,
+      "posterior_density": 29.854538
+    },
+    {
+      "kappa_ms2": 0.038151,
+      "posterior_density": 11.839974
+    },
+    {
+      "kappa_ms2": 0.04292,
+      "posterior_density": 3.84944
+    },
+    {
+      "kappa_ms2": 0.047688,
+      "posterior_density": 1.106183
+    },
+    {
+      "kappa_ms2": 0.052457,
+      "posterior_density": 0.295946
+    },
+    {
+      "kappa_ms2": 0.057226,
+      "posterior_density": 0.076423
+    },
+    {
+      "kappa_ms2": 0.061995,
+      "posterior_density": 0.019533
+    },
+    {
+      "kappa_ms2": 0.066764,
+      "posterior_density": 0.005028
+    },
+    {
+      "kappa_ms2": 0.071533,
+      "posterior_density": 0.001319
+    },
+    {
+      "kappa_ms2": 0.076302,
+      "posterior_density": 0.000356
+    },
+    {
+      "kappa_ms2": 0.08107,
+      "posterior_density": 9.9e-05
+    },
+    {
+      "kappa_ms2": 0.085839,
+      "posterior_density": 2.9e-05
+    },
+    {
+      "kappa_ms2": 0.090608,
+      "posterior_density": 9e-06
+    }
+  ]
+}

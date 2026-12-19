@@ -1,0 +1,9 @@
+{
+  "n_events": 72,
+  "ideal_sqrtN_snr": 10.6066,
+  "naive_unaligned_coherent_snr": -0.8114,
+  "hilbert_aligned_coherent_snr": 10.5643,
+  "recovery_efficiency": 0.996014,
+  "residual_phase_jitter_rad": 0.00261,
+  "lean_96pct_retention_bound_satisfied": true
+}
