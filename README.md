@@ -26,3 +26,31 @@
    ```bash
    python run_verification_pipelines.py
    ```
+---
+
+## Visual Verification Gallery (`figures/`)
+
+### 1. Layer 1: Perturbation Energy Balance & Lorentz-Boosted Shear Speeds
+![Layer 1 Energy Balance and Boosted Dispersion](figures/fig1_layer1_energy_and_dispersion.png)
+
+### 2. Layer 2: Damped HMNS Quadrupole Waveform & Lorentzian Spectral Shift
+![Layer 2 HMNS Waveform and Lorentzian Spectrum](figures/fig2_layer2_hmns_spectrum_and_eos.png)
+
+### 3. Layer 3: Einstein Telescope Stacking Thresholds Under Phase Decoherence
+![Layer 3 Einstein Telescope Dephasing Curve](figures/fig3_layer3_et_dephasing_curve.png)
+
+### 4. Observational Audit: LIGO BBH Null-Test & O2 Coherence Upper Bound on `kappa`
+![GWOSC BBH Null Test and O2 Coherence Limit](figures/fig4_ligo_bbh_null_and_kappa_limit.png)
+
+---
+
+## Reproducibility & Quickstart
+
+1. **Verify Lean 4 Formal Proofs**:
+   ```bash
+   lake build
+   ```
+2. **Run End-to-End Numerical, GWOSC & Figure Generation Suite**:
+   ```bash
+   python run_verification_pipelines.py
+   ```
