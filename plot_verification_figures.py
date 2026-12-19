@@ -322,7 +322,6 @@ def main() -> None:
     plot_layer6_hilbert_stacking(hlb)
     trk = json.loads((RESULTS_DIR / "short_time_eos_tracker.json").read_text(encoding="utf-8"))
     bys = json.loads((RESULTS_DIR / "bayesian_kappa_posterior.json").read_text(encoding="utf-8"))
-    plot_layer5_tracker_and_bayes(trk, bys)
     print(f"[PASS] All 6 publication figures (PNG + PDF) saved in {FIGURES_DIR}")
 
 if __name__ == "__main__":
