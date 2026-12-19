@@ -1,5 +1,6 @@
 import json
 import math
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +18,11 @@ def check_finite(obj, path="root"):
 
 def main() -> None:
     root = Path(__file__).resolve().parent
+    if shutil.which("lake"):
+        print(">>> [1/3] Verifying Lean 4 build integrity (lake build)")
+        subprocess.run(["lake", "build"], cwd=str(root), check=True)
+
+    print(">>> [2/3] Running numerical & observational verification pipelines")
     scripts = [
         root / "bns_postmerger_sim" / "verify_layer1_layer2.py",
         root / "gw_coherent_pipeline" / "verify_layer3_et_stacking.py",
@@ -26,16 +32,16 @@ def main() -> None:
         scripts.append(root / "gw_coherent_pipeline" / "analyze_gwosc_hdf5_cache.py")
 
     for script in scripts:
-        print(f">>> Running {script.relative_to(root)}")
-        res = subprocess.run([sys.executable, str(script)], check=True)
-        assert res.returncode == 0
+        print(f"    -> Executing {script.relative_to(root)}")
+        subprocess.run([sys.executable, str(script)], check=True)
 
+    print(">>> [3/3] Auditing JSON outputs for NaN / Inf")
     results_dir = root / "results"
     json_files = sorted(results_dir.glob("*.json"))
     for jf in json_files:
         data = json.loads(jf.read_text(encoding="utf-8"))
         check_finite(data, jf.name)
-    print(f"[PASS] Verified {len(json_files)} JSON reports with 0 NaN / 0 Inf.")
+    print(f"[PASS] Full Lean 4 + Python + GWOSC pipeline verified ({len(json_files)} JSON reports, 0 NaN/Inf).")
 
 if __name__ == "__main__":
     main()

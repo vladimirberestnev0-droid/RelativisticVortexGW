@@ -95,9 +95,43 @@ def verify_layer2_hmns_ode_and_fourier() -> dict:
     }
 
 
+def verify_microscopic_vortex_renormalization() -> dict:
+    # Exact match with RelativisticVortexGW.Layer1 (VortexRenormalizationDerivation)
+    A, v_s, alpha_O, omega = 0.5, 0.5, 2.0, 2.0
+    kappa_vortex = (alpha_O * (A ** 2)) / (2.0 * (v_s ** 2))
+    assert abs(kappa_vortex - 1.0) < 1e-15, "Derived microscopic kappa mismatch"
+
+    # Period average (1/T) * \int_0^T cos^2(omega * t) dt = 1/2
+    T = 2.0 * math.pi / omega
+    t_grid = np.linspace(0.0, T, 100001)
+    cos_sq_avg = float(np.trapezoid(np.cos(omega * t_grid) ** 2, t_grid) / T)
+    assert abs(cos_sq_avg - 0.5) < 1e-10, "Period average of cos^2(omega t) mismatch"
+
+    k_wave = omega / v_s
+    avg_omega_sq = (A ** 2) * (k_wave ** 2) * cos_sq_avg
+    phi_sq_num = 1.0 + alpha_O * avg_omega_sq
+    phi_sq_exact = 1.0 + kappa_vortex * (omega ** 2)
+    assert abs(phi_sq_num - phi_sq_exact) < 1e-10, "Renormalization factor phi^2(omega) mismatch"
+
+    # Weyl curvature anomaly coupling: kappa = (c_W * C^2 * A^2) / (2 * omega0^2 * v_s^2)
+    c_W, weyl_sq, omega0 = 0.5, 100.0, 5.0
+    alpha_weyl = (c_W * weyl_sq) / (omega0 ** 2)
+    kappa_weyl = (c_W * weyl_sq * (A ** 2)) / (2.0 * (omega0 ** 2) * (v_s ** 2))
+    assert abs(kappa_weyl - (alpha_weyl * (A ** 2)) / (2.0 * (v_s ** 2))) < 1e-15
+
+    return {
+        "derived_kappa_witness": kappa_vortex,
+        "period_avg_cos_sq": cos_sq_avg,
+        "phi_sq_numerical": phi_sq_num,
+        "phi_sq_analytical": phi_sq_exact,
+        "weyl_derived_kappa": kappa_weyl,
+        "weyl_kappa_nonneg": bool(kappa_weyl >= 0.0),
+    }
+
 def main() -> None:
     report = {
         "layer1_causal_bdnk": verify_layer1_bdnk_and_dissipation(),
+        "layer1_microscopic_kappa": verify_microscopic_vortex_renormalization(),
         "layer2_bns_postmerger": verify_layer2_hmns_ode_and_fourier(),
     }
     out_path = Path(__file__).resolve().parents[1] / "results" / "layer1_layer2_verification.json"

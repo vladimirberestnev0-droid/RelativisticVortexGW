@@ -7,6 +7,14 @@
     "energy_t_pi": 0.0009337213658539944,
     "newton_leibniz_rel_error": 0.0
   },
+  "layer1_microscopic_kappa": {
+    "derived_kappa_witness": 1.0,
+    "period_avg_cos_sq": 0.5,
+    "phi_sq_numerical": 5.0,
+    "phi_sq_analytical": 5.0,
+    "weyl_derived_kappa": 1.0,
+    "weyl_kappa_nonneg": true
+  },
   "layer2_bns_postmerger": {
     "omega_std": 4.0,
     "omega_hmns": 3.0,
