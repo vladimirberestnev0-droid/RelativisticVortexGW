@@ -1,61 +1,17 @@
-\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,amsmath,amssymb]{revtex4-2}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{hyperref}
+$Repo = "C:\Users\WB\Desktop\RelativisticVortexGW"
+$Utf8 = New-Object System.Text.UTF8Encoding $false
+Set-Location $Repo
 
-\begin{document}
-\title{Machine-Checked Causal Relativistic Hydrodynamics, Post-Merger Quadrupole Invariants, and Coherent Gravitational-Wave Stacking in Lean 4}
-\author{Vladimir Berestnev}
-\affiliation{RelativisticVortexGW Collaboration}
-\date{December 19, 2026}
+# 1. Сохраняем скопированный LaTeX-текст из буфера обмена в paper.tex
+$tex = Get-Clipboard -Raw
+[System.IO.File]::WriteAllText("$Repo\paper.tex", $tex, $Utf8)
 
-\begin{abstract}
-We present a formally verified mathematical framework in Lean~4 / Mathlib (\texttt{RelativisticVortexGW}, 13 modules, zero \texttt{sorry}) coupled with deterministic numerical pipelines that link causal relativistic viscous hydrodynamics (BDNK / Israel--Stewart), binary neutron star (BNS) post-merger hypermassive neutron star (HMNS) oscillation spectra, and coherent gravitational-wave (GW) Bayesian inference. Without custom axioms, we machine-check: (i) the $3\times 3$ and order-reduced $4\times 4$ characteristic polynomials of BDNK shear-vortex perturbations, non-diagonal cross-coupled cubic hyperbolicity, Lorentz-boosted ($v \neq 0$) subluminal front speeds, and microscopic bounds on $\varphi^2(\omega) = 1 + \kappa\omega^2$ from period-averaged vorticity and two-scale Kubo memory kernels; (ii) the downward shift of the damped HMNS quadrupolar peak frequency $\omega_{\mathrm{HMNS}} = \sqrt{\omega_0^2 - \gamma_{\mathrm{eff}}^2}$, the improper Fourier--Laplace Lorentzian profile, and the observable invariant $\omega_{\mathrm{HMNS}}^2 + (\Delta\omega_{\mathrm{FWHM}}/2)^2 = \omega_0^2$ separating conformal shear-vortex broadening from nuclear equation-of-state (EoS) softening and magnetohydrodynamic (MHD) drift; and (iii) Cauchy--Schwarz optimality of coherent matched-filter stacking, Hilbert analytic phase alignment eliminating coalescence phase jitter, and hierarchical Bayesian inference of $\kappa$ for the Einstein Telescope.
-\end{abstract}
-\maketitle
+# 2. Упаковываем paper.tex и 7 векторных рисунков в архив для arXiv
+tar -czf arxiv_submission.tar.gz paper.tex figures/*.pdf
 
-\section{Introduction}
-Binary neutron star (BNS) mergers produce hot, differentially rotating hypermassive neutron stars (HMNS) whose kilohertz gravitational-wave (GW) emission probes ultradense nuclear matter and relativistic dissipative hydrodynamics~\cite{Baiotti2017,Bauswein2012,Armas2026,BDNKNS2026}. Whereas bulk viscosity from weak Urca processes typically damps radial density oscillations and shifts the dominant quadrupolar peak $f_2$ upward~\cite{AlfordBulk2023}, strong shear-vortex turbulence enhances effective shear transport via $\eta_{\mathrm{eff}}(\omega) = \eta_0 \varphi^2(\omega)$ and $\tau_{\mathrm{eff}}(\omega) = \tau_\pi \varphi^2(\omega)$ with $\varphi^2(\omega) = 1 + \kappa\omega^2 \ge 1$, driving a downward peak shift. We formalize the complete three-layer chain across 13 modules in Lean~4 / Mathlib~\cite{Moura2021,Mathlib2020} with \texttt{autoImplicit = false}, zero \texttt{sorry} placeholders, and dependence solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
-
-\section{Layer 1: Microscopic Renormalization, Causality, and Boosted Stability}
-In \texttt{ShearCausalityBDNK.lean}, expanding the $3\times 3$ principal-part determinant over \texttt{Fin 3} yields $\det(\omega I - k A) = \omega[\omega^2 - \eta_{\mathrm{eff}} k^2 / ((\varepsilon + p)\tau_{\mathrm{eff}})] = 0$, proving conformal invariance of $v_{\mathrm{shear}}^2 = \eta_0 / ((\varepsilon + p)\tau_\pi) \le c^2$. In \texttt{EnergyDissipationBDNK.lean}, \texttt{HasDerivAt} and the Fundamental Theorem of Calculus (\texttt{intervalIntegral}) prove $E(t_1) - E(t_0) = -\int_{t_0}^{t_1} (\pi^2/\eta_{\mathrm{eff}})\,dt \le 0$ (Fig.~\ref{fig:v1}, left). Under a Lorentz boost $|v| < c$ (\texttt{BoostedCausalityBDNK.lean}), the dispersion discriminant $\Delta = 4 v_s^2 k^2 (1 - v^2/c^2)^2 \ge 0$ rules out unstable modes and enforces $|w_\pm| \le c$ (Fig.~\ref{fig:v1}, right).
-
-To avoid higher-order time-derivative (Ostrogradsky) instabilities, \texttt{VorticityRelaxation4x4BDNK.lean} introduces an auxiliary hyperbolic vortex-relaxation field $\Omega$ and proves exact determinant factorization of the $4\times 4$ principal symbol, while \texttt{Coupled4x4Hyperbolicity.lean} applies the intermediate value theorem to prove three distinct real subluminal roots $-c < w_1 < -v_s < w_2 < v_s < w_3 < c$ for the cross-coupled dispersion polynomial $P_3(w) = (w^2 - v_s^2)(w - v_\Omega) - \gamma_c w$. Finally, \texttt{VortexRenormalizationDerivation.lean} and \texttt{TwoScaleKuboRenormalization.lean} establish $\eta_{\mathrm{eff}}'(0) = 0$ from Kubo spectral parity, period-averaged harmonic vorticity $\frac{1}{T}\int_0^T \cos^2(\omega t)\,dt = \frac{1}{2}$, and two-sided quadratic bounds $\eta_0(1 + \kappa_{\mathrm{eff}}\omega^2 - \tau_1^2\kappa_{\mathrm{eff}}\omega^4) \le \eta_{\mathrm{eff}}(\omega) \le \eta_0(1 + \kappa_{\mathrm{eff}}\omega^2)$ with $\kappa_{\mathrm{eff}} = \tau_1(\tau_2 - \tau_1) > 0$.
-
-\section{Layer 2: HMNS Quadrupole Spectrum and Short-Time EoS Invariance}
-In \texttt{HMNSFrequencyShift.lean} and \texttt{LorentzSpectrumFourier.lean}, we prove that $h(t) = A e^{-\gamma_{\mathrm{eff}} t}\cos(\omega_{\mathrm{HMNS}} t)$ with $\omega_{\mathrm{HMNS}} = \sqrt{\omega_0^2 - \gamma_{\mathrm{eff}}^2} < \omega_{\mathrm{std}}$ solves $\ddot{h} + 2\gamma_{\mathrm{eff}}\dot{h} + \omega_0^2 h = 0$ and yields the improper Fourier--Laplace Lorentzian $\gamma_{\mathrm{eff}} / (\gamma_{\mathrm{eff}}^2 + \Delta\omega^2)$ (Fig.~\ref{fig:v2}). In \texttt{EoSInvarianceObservables.lean}, we prove $\omega_{\mathrm{HMNS}}^2 + (\Delta\omega_{\mathrm{FWHM}}/2)^2 = \omega_0^2$ and $\delta\omega(\omega_{\mathrm{std}} + \omega_{\mathrm{HMNS}}) = \gamma_0^2(\varphi^4 - 1)$. Applying this identity across sliding windows $t_k$ (\texttt{short\_time\_eos\_tracker.py}) cleanly distinguishes stationary conformal viscosity ($\mathrm{CV} = 1.6\times 10^{-5}$) from secular MHD/EoS frequency drift ($\mathrm{CV} = 0.060$; Fig.~\ref{fig:v5}, left).
-
-\section{Layer 3: Phase-Invariant Coherent Stacking and Bayesian Inference}
-Building on multi-event post-merger spectroscopy~\cite{Yang2018,Breschi2024}, \texttt{CoherentStackingBayes.lean} and \texttt{InterfaceBridge.lean} formalize Cauchy--Schwarz optimality $\mathrm{SNR}_{\mathrm{coh}} \le \mathrm{SNR}_{\mathrm{incoh}}$ in \texttt{EuclideanSpace}, log-Bayes additivity, and unified recovery for $N > \varphi^4 / (1 - \sigma_\phi^2/2)^2$. For the Einstein Telescope ($\Delta\ln\mathcal{B}_0 = 0.0695$, $\ln\mathcal{B}_{\mathrm{th}} = 5.0$), Gaussian phase jitter raises the required event count from $N_{\min}(0) = 72$ to $N_{\min}(0.3) = 79$ (Lean LB: $80$) and $N_{\min}(0.5) = 93$ (Lean LB: $96$; Fig.~\ref{fig:v3}). In \texttt{PhaseInvariantAnalyticStacking.lean}, we prove that quadrature Hilbert phase alignment eliminates arbitrary coalescence phase offsets $\phi_i \in [0, 2\pi)$, recovering $99.60\%$ of the ideal $\sqrt{N}\rho_0$ SNR ($\sigma_{\phi,\mathrm{res}} = 0.0026\text{ rad}$, well inside the proven $\ge 96\%$ retention bound; Fig.~\ref{fig:v6}).
-
-Audits of 16 paired LIGO H1/L1 HDF5 records confirm $\mathrm{SNR}_{\mathrm{coh}} = 27.4929 \le \mathrm{SNR}_{\mathrm{incoh}} = 32.3505$, while an O2 coherence window $T_{\mathrm{win}} = 100\text{ ms}$ constrains $\kappa \le 0.0949\text{ ms}^2$ (Fig.~\ref{fig:v4}). Hierarchical Bayesian inference over $\kappa \in [0, 0.0949]\text{ ms}^2$ across $N = 72$ ET events recovers $\kappa_{\mathrm{MAP}} = 0.0248\text{ ms}^2$ for an injected $\kappa_{\mathrm{true}} = 0.025\text{ ms}^2$ ($90\%$ CI $[0.0172, 0.0382]\text{ ms}^2$, $\ln\mathcal{B} = 21.6$; Fig.~\ref{fig:v5}, right), and surrogate benchmarks calibrated to \texttt{CoRe:THC:0018} (SLy), \texttt{CoRe:BAM:0095} (APR4), and \texttt{CoRe:THC:0036} (DD2) reconstruct bare $f_2$ within $<0.8\%$ error (Fig.~\ref{fig:v7}).
-
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig1_layer1_energy_and_dispersion.pdf}\caption{Layer~1: Newton--Leibniz perturbation energy dissipation balance (left) and Lorentz-boosted characteristic shear speeds $w_\pm(v) \in [-c, c]$ with Lean~4 witness at $v=0.6c$ (right).}\label{fig:v1}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig2_layer2_hmns_spectrum_and_eos.pdf}\caption{Layer~2: damped HMNS quadrupole strain waveform $h(t)$ matching RK4 integration to $2.6\times 10^{-15}$ (left) and downward Lorentzian peak shift with spectral broadening (right).}\label{fig:v2}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig3_layer3_et_dephasing_curve.pdf}\caption{Layer~3: Einstein Telescope detection threshold $N_{\min}(\sigma_\phi)$ comparing exact Gaussian phase decoherence against the conservative algebraic lower bound proven in Lean~4.}\label{fig:v3}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig4_ligo_bbh_null_and_kappa_limit.pdf}\caption{Observational GWOSC audit: LIGO BBH null-test $z$-scores across 15 H1/L1 pairs (left) and LIGO O2 coherence upper bound $\kappa \le 0.0949\text{ ms}^2$ at $f_{\mathrm{HMNS}} = 1550\text{ Hz}$ (right).}\label{fig:v4}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig5_tracker_and_kappa_posterior.pdf}\caption{Short-time EoS-invariant tracker separating stationary conformal viscosity from MHD/EoS frequency drift (left) and hierarchical Bayesian posterior $P(\kappa \mid \{d_i\})$ across $N = 72$ ET events (right).}\label{fig:v5}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig6_hilbert_phase_stacking.pdf}\caption{Phase-invariant Hilbert analytic stacking across $N = 72$ arbitrarily phased events, restoring coherent SNR from $-0.81$ to $10.56$ ($99.60\%$ of the ideal $\sqrt{N}\rho_0 = 10.61$).}\label{fig:v6}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig7_core_nr_validation.pdf}\caption{Validation on CoRe-calibrated surrogate benchmarks (\texttt{SLy}, \texttt{APR4}, \texttt{DD2}): bare EoS frequency $f_2$ reconstruction with $<0.8\%$ error (left) and Bayesian $\hat{\kappa}_{\mathrm{MAP}}$ recovery (right).}\label{fig:v7}\end{figure}
-
-\section{Scope, Limitations, and Model Boundaries}
-\begin{enumerate}
-\item \textbf{Linearized Principal Symbols vs.\ Nonlinear $3+1$ PDE Well-Posedness:} Hyperbolicity and subluminal causality in \texttt{VorticityRelaxation4x4BDNK.lean} and \texttt{Coupled4x4Hyperbolicity.lean} are formally proven for linearized characteristic symbols; local well-posedness of the full nonlinear $3+1$ BDNK PDE system in Sobolev spaces lies outside the scope of this Lean~4 formalization.
-\item \textbf{Microscopic Renormalization Ans\"atze:} Period-averaged harmonic vorticity ($1/2$), Kubo linear-term vanishing ($\eta_{\mathrm{eff}}'(0) = 0$), and two-scale relaxation bounds ($\kappa_{\mathrm{eff}} = \tau_1(\tau_2 - \tau_1)$) are proved in Lean~4, while strong-field Weyl curvature coupling serves as an effective parameterization constrained observationally via Bayesian inference.
-\item \textbf{CoRe-Calibrated Surrogate Benchmarks:} Figure~\ref{fig:v7} (\texttt{validate\_core\_nr\_waveforms.py}) evaluates the short-time EoS tracker and Bayesian $\kappa$ recovery on analytical surrogate waveforms parameterized to match \texttt{CoRe:THC:0018}, \texttt{CoRe:BAM:0095}, and \texttt{CoRe:THC:0036} with known injected $\kappa_{\mathrm{true}}$, rather than blind ingestion of raw $3\text{D}$ GRMHD HDF5 strain files.
-\end{enumerate}
-
-\begin{thebibliography}{10}
-\bibitem{Baiotti2017} L.~Baiotti and L.~Rezzolla, Rep. Prog. Phys. \textbf{80}, 096901 (2017).
-\bibitem{Bauswein2012} A.~Bauswein and H.-T.~Janka, Phys. Rev. Lett. \textbf{108}, 011101 (2012).
-\bibitem{Armas2026} J.~Armas, arXiv:2610.28984 (2026).
-\bibitem{BDNKNS2026} F.~S.~Bemfica, M.~M.~Disconzi, J.~Noronha, and P.~Kovtun, Phys. Rev. D (2026), doi:10.1103/mthy-4119.
-\bibitem{AlfordBulk2023} M.~G.~Alford \textit{et al.}, Phys. Rev. D \textbf{108}, 083013 (2023), arXiv:2307.10464.
-\bibitem{Moura2021} L.~de~Moura and S.~Ullrich, in \textit{CADE 28} (Springer, 2021), pp.~625--635.
-\bibitem{Mathlib2020} The mathlib Community, in \textit{CPP 2020} (ACM, 2020), pp.~399--411.
-\bibitem{Yang2018} H.~Yang, V.~Paschalidis, K.~Yagi, L.~Lehner, F.~Pretorius, and N.~Yunes, Phys. Rev. D \textbf{97}, 024049 (2018).
-\bibitem{Breschi2024} M.~Breschi, S.~Bernuzzi, K.~Chakravarti, A.~Camilletti, A.~Prakash, and A.~Perego, Phys. Rev. D \textbf{109}, 064009 (2024), arXiv:2205.09979.
-\end{thebibliography}
-\end{document}
+# 3. Фиксируем финальный релиз v1.3.2 в GitHub
+git add paper.tex
+git commit -m "Finalize revtex4-2 paper.tex with 13 Lean 4 modules, 7 figures, and model boundaries (v1.3.2)"
+git tag -f -a v1.3.2 -m "RelativisticVortexGW v1.3.2"
+git push origin main
+git push -f origin v1.3.2
