@@ -51,8 +51,10 @@ All modules compile cleanly under `lake build` with `autoImplicit = false` and d
    ```
 ---
 
+---
+
 ## Scope & Physical Limitations
 
-- **Linearized 4x4 Principal Symbol**: Causality in VorticityRelaxation4x4BDNK.lean is proved for the block-diagonal principal symbol without nonlinear 3+1 Sobolev well-posedness or higher-derivative cross-coupling between shear and vortex channels.
-- **Phenomenological Weyl Ansatz**: VortexRenormalizationDerivation.lean proves period-averaged harmonic vorticity (1/2) and Kubo linear-term vanishing (eta_eff'(0) = 0), while lpha_Omega = c_W C^2 / omega_0^2 serves as an effective ansatz calibrated via Bayesian inference on kappa.
-- **Synthetic vs. 3D NR Waveforms**: short_time_eos_tracker.py and ayesian_kappa_inference.py are validated on analytical injections; benchmarking on 3D general-relativistic magnetohydrodynamic catalogs (CoRe / SACRA) is left for future work.
+- **Linearized Principal Symbols (3x3 and 4x4)**: Hyperbolicity and subluminal causality in VorticityRelaxation4x4BDNK.lean (block-diagonal principal symbol) and Coupled4x4Hyperbolicity.lean (non-diagonal cross-coupled cubic dispersion via IVT) are formally proved at the linearized level; full nonlinear 3+1 Sobolev well-posedness is outside the scope of this Lean 4 formalization.
+- **Microscopic Renormalization Ansätze**: VortexRenormalizationDerivation.lean and TwoScaleKuboRenormalization.lean formally prove period-averaged harmonic vorticity (1/2), Kubo linear-term vanishing (eta_eff'(0) = 0), and two-scale relaxation bounds (kappa_eff = tau_1(tau_2 - tau_1)), while strong-field Weyl coupling remains an effective parameterization calibrated via Bayesian inference.
+- **CoRe-Calibrated Surrogate Benchmarks**: alidate_core_nr_waveforms.py (ig7_core_nr_validation) validates the Short-Time EoS Tracker and Bayesian kappa recovery on analytical surrogate waveforms parameterized to match CoRe:THC:0018 (SLy), CoRe:BAM:0095 (APR4), and CoRe:THC:0036 (DD2) with known injected kappa_true, rather than blind ingestion of raw 3D GRMHD HDF5 files.
