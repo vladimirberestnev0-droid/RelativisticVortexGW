@@ -137,8 +137,9 @@ theorem witness_coupled_4x4_hyperbolic :
   obtain ⟨w₁, w₂, w₃, h1, h2, h3, h4, h5, h6, r1, r2, r3⟩ :=
     coupled_4x4_three_subluminal_real_roots P
   dsimp only [P] at h1 h2 h3 h4 h5 h6
-  norm_num at h2 h3
-  exact ⟨w₁, w₂, w₃, h1, h2, h3, h4, h5, h6, r1, r2, r3⟩
+  have h2' : w₁ < -1 / 2 := by linarith
+  have h3' : -1 / 2 < w₂ := by linarith
+  exact ⟨w₁, w₂, w₃, h1, h2', h3', h4, h5, h6, r1, r2, r3⟩
 
 #print axioms coupled_4x4_three_subluminal_real_roots
 #print axioms witness_coupled_4x4_hyperbolic

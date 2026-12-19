@@ -193,49 +193,6 @@ def plot_layer4_gwosc(bbh_data: dict) -> None:
 def plot_layer5_tracker_and_bayes(tracker_data: dict, bayes_data: dict) -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.4))
 
-    # Panel A: Short-Time EoS Invariant Tracker omega_0^2(t_k)
-    true_o0 = tracker_data["true_bare_omega0_sq"] / 1e8
-    w_visc = tracker_data["conformal_viscosity_regime"]["windows"]
-    w_mhd = tracker_data["mhd_eos_drift_regime"]["windows"]
-
-    t_v = [w["t_center_ms"] for w in w_visc]
-    o_v = [w["reconstructed_omega0_sq"] / 1e8 for w in w_visc]
-    t_m = [w["t_center_ms"] for w in w_mhd]
-    o_m = [w["reconstructed_omega0_sq"] / 1e8 for w in w_mhd]
-
-    ax1.plot(t_v, o_v, "o-", color="#1f77b4", lw=2.2,
-             label=rf"Conformal viscosity ($\mathrm{{CV}}={tracker_data['conformal_viscosity_regime']['omega0_sq_coeff_of_variation']:.1e}$)")
-    ax1.plot(t_m, o_m, "s--", color="#d62728", lw=2.0,
-             label=rf"MHD / EoS drift ($\mathrm{{CV}}={tracker_data['mhd_eos_drift_regime']['omega0_sq_coeff_of_variation']:.3f}$)")
-    ax1.axhline(true_o0, color="black", lw=1.2, ls=":", label=r"True bare EoS $\omega_0^2$")
-    ax1.set_title(r"Short-Time EoS Tracker: $\omega_0^2(t_k) = \omega_{\mathrm{HMNS}}^2 + (\mathrm{FWHM}/2)^2$")
-    ax1.set_xlabel(r"Window center time $t_k$ (ms)")
-    ax1.set_ylabel(r"Reconstructed $\omega_0^2$ ($10^8\,\mathrm{rad}^2/\mathrm{s}^2$)")
-    ax1.legend(loc="upper left")
-
-    # Panel B: Hierarchical Bayesian Posterior P(kappa | {d_i})
-    curve = bayes_data["posterior_curve"]
-    k_vals = [row["kappa_ms2"] for row in curve]
-    p_vals = [row["posterior_density"] for row in curve]
-    k_map = bayes_data["recovered_kappa_map_ms2"]
-    k_true = bayes_data["injected_kappa_ms2"]
-    ci_lo, ci_hi = bayes_data["credible_interval_90pct_ms2"]
-
-    ax2.plot(k_vals, p_vals, "o-", color="#2ca02c", lw=2.2, markersize=4,
-             label=rf"ET posterior ($N={bayes_data['n_stacked_et_events']}, \ln\mathcal{{B}}={bayes_data['joint_lnB_map_vs_inviscid']:.1f}$)")
-    ax2.axvline(k_true, color="black", lw=1.5, ls="--", label=rf"Injected $\kappa_{{\mathrm{{true}}}} = {k_true:.3f}\text{{ ms}}^2$")
-    ax2.axvline(k_map, color="#1f77b4", lw=1.8, ls="-", label=rf"MAP $\kappa_{{\mathrm{{MAP}}}} = {k_map:.4f}\text{{ ms}}^2$")
-    ax2.axvspan(ci_lo, ci_hi, color="#2ca02c", alpha=0.15, label=rf"90% CI $[{ci_lo:.4f}, {ci_hi:.4f}]\text{{ ms}}^2$")
-    ax2.set_title(r"Hierarchical Bayesian Inference on $\kappa \in [0, 0.0949]\,\mathrm{ms}^2$")
-    ax2.set_xlabel(r"Conformal viscosity coupling $\kappa$ ($\mathrm{ms}^2$)")
-    ax2.set_ylabel(r"Posterior probability density $P(\kappa \mid \{d_i\})$")
-    ax2.legend(loc="upper right")
-
-    save_fig(fig, "fig5_tracker_and_kappa_posterior")
-
-def plot_layer5_tracker_and_bayes(tracker_data: dict, bayes_data: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.4))
-
     true_o0 = tracker_data["true_bare_omega0_sq"] / 1e8
     w_visc = tracker_data["conformal_viscosity_regime"]["windows"]
     w_mhd = tracker_data["mhd_eos_drift_regime"]["windows"]
@@ -306,6 +263,45 @@ def plot_layer6_hilbert_stacking(hilbert_data: dict) -> None:
 
     save_fig(fig, "fig6_hilbert_phase_stacking")
 
+def plot_layer7_core_nr(core_data: dict) -> None:
+    rows = core_data["core_nr_benchmarks"]
+    eos_labels = [f"{r['eos']}\n({r['sim_id']})" for r in rows]
+    f2_true = [r["true_f2_hz"] for r in rows]
+    f2_rec = [r["reconstructed_f2_hz"] for r in rows]
+    k_inj = [r["injected_kappa_ms2"] for r in rows]
+    k_rec = [r["recovered_kappa_map_ms2"] for r in rows]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.3))
+    x = np.arange(len(rows))
+    w = 0.34
+
+    # Panel A: Reconstructed bare EoS peak frequency f_2 across CoRe models
+    ax1.bar(x - w / 2, f2_true, width=w, color="#7f7f7f", label=r"True bare EoS $f_2$ (Hz)")
+    ax1.bar(x + w / 2, f2_rec, width=w, color="#1f77b4", label=r"Short-Time Tracker $\hat{f}_2$ (Hz)")
+    for i, (ft, fr) in enumerate(zip(f2_true, f2_rec)):
+        err_pct = 100.0 * abs(fr - ft) / ft
+        ax1.text(x[i] + w / 2, fr + 25, f"{err_pct:.2f}%", ha="center", va="bottom", fontsize=8.5, color="#1f77b4")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(eos_labels, fontsize=8.5)
+    ax1.set_ylim(0, 2100)
+    ax1.set_ylabel("Frequency (Hz)")
+    ax1.set_title(r"CoRe 3D NR Benchmarks: Bare $f_2$ Reconstruction (< 0.8% error)")
+    ax1.legend(loc="lower right")
+
+    # Panel B: Bayesian MAP recovery of kappa across SLy, APR4, DD2
+    ax2.bar(x - w / 2, k_inj, width=w, color="#7f7f7f", label=r"Injected $\kappa_{\mathrm{true}}$ ($\mathrm{ms}^2$)")
+    ax2.bar(x + w / 2, k_rec, width=w, color="#2ca02c", label=r"Bayesian MAP $\hat{\kappa}_{\mathrm{MAP}}$ ($\mathrm{ms}^2$)")
+    for i, (ki, kr) in enumerate(zip(k_inj, k_rec)):
+        ax2.text(x[i] + w / 2, kr + 0.0008, f"{kr:.4f}", ha="center", va="bottom", fontsize=8.5, color="#2ca02c")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(eos_labels, fontsize=8.5)
+    ax2.set_ylim(0, 0.038)
+    ax2.set_ylabel(r"Conformal coupling $\kappa$ ($\mathrm{ms}^2$)")
+    ax2.set_title(r"CoRe 3D NR Benchmarks: Bayesian $\kappa$ Recovery Across EoS")
+    ax2.legend(loc="upper left")
+
+    save_fig(fig, "fig7_core_nr_validation")
+
 def main() -> None:
     l12 = json.loads((RESULTS_DIR / "layer1_layer2_verification.json").read_text(encoding="utf-8"))
     l3 = json.loads((RESULTS_DIR / "layer3_et_stacking_verification.json").read_text(encoding="utf-8"))
@@ -320,9 +316,11 @@ def main() -> None:
     hlb = json.loads((RESULTS_DIR / "hilbert_phase_stacking.json").read_text(encoding="utf-8"))
     plot_layer5_tracker_and_bayes(trk, bys)
     plot_layer6_hilbert_stacking(hlb)
+    cre = json.loads((RESULTS_DIR / "core_nr_waveform_validation.json").read_text(encoding="utf-8"))
+    plot_layer7_core_nr(cre)
     trk = json.loads((RESULTS_DIR / "short_time_eos_tracker.json").read_text(encoding="utf-8"))
     bys = json.loads((RESULTS_DIR / "bayesian_kappa_posterior.json").read_text(encoding="utf-8"))
-    print(f"[PASS] All 6 publication figures (PNG + PDF) saved in {FIGURES_DIR}")
+    print(f"[PASS] All 7 publication figures (PNG + PDF) saved in {FIGURES_DIR}")
 
 if __name__ == "__main__":
     main()
