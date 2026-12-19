@@ -1,0 +1,19 @@
+{
+  "layer1_causal_bdnk": {
+    "phi_sq": 5.0,
+    "v_shear_sq": 0.25,
+    "causal_bound_satisfied": true,
+    "energy_t0": 0.5,
+    "energy_t_pi": 0.0009337213658539944,
+    "newton_leibniz_rel_error": 0.0
+  },
+  "layer2_bns_postmerger": {
+    "omega_std": 4.0,
+    "omega_hmns": 3.0,
+    "gamma_eff": 4.0,
+    "rk4_max_abs_error": 2.55351295663786e-15,
+    "lorentzian_exact_detuned": 0.16,
+    "fourier_numerical_detuned": 0.16000000333333333,
+    "peak_suppression_ratio": 0.75
+  }
+}

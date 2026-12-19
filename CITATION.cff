@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+title: "RelativisticVortexGW: Machine-Checked Causal Relativistic Hydrodynamics and Coherent Post-Merger Gravitational-Wave Stacking"
+version: 0.1.0
+date-released: 2026-12-19
+keywords:
+  - lean4
+  - mathlib
+  - relativistic-hydrodynamics
+  - bdnk
+  - gravitational-waves
+  - neutron-star-mergers

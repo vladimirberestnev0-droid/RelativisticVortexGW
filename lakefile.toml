@@ -1,0 +1,19 @@
+name = "RelativisticVortexGW"
+version = "0.1.0"
+defaultTargets = ["RelativisticVortexGW"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[require]]
+name = "NavierStokesMathlib"
+path = "../Sintiez/lean_proofs/NavierStokesMathlib"
+
+[[lean_lib]]
+name = "RelativisticVortexGW"

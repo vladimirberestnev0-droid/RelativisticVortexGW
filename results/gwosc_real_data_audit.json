@@ -1,0 +1,170 @@
+{
+  "source_cache": "C:\\Users\\WB\\Desktop\\NavierStokesMathlib\\simulations\\cache",
+  "paired_events_analyzed": 16,
+  "mean_1000_1850hz_rms_strain": 1.0711760286343594e-20,
+  "multi_event_coherent_snr": 27.492869,
+  "multi_event_incoherent_snr": 32.350479,
+  "cauchy_schwarz_verified": true,
+  "segments": [
+    {
+      "gps_segment": "1242440920-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 3.71520667269082e-21,
+      "l1_band_rms_strain": 1.576979371423414e-21,
+      "best_light_travel_shift_ms": 0.0,
+      "coherent_cross_corr": 0.085596,
+      "snr_coherent_2det": 12.533334,
+      "snr_incoherent_2det": 15.595307
+    },
+    {
+      "gps_segment": "1242442952-32",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 3.71520667269082e-21,
+      "l1_band_rms_strain": 1.576979371423414e-21,
+      "best_light_travel_shift_ms": 0.0,
+      "coherent_cross_corr": 0.085596,
+      "snr_coherent_2det": 12.533334,
+      "snr_incoherent_2det": 15.595307
+    },
+    {
+      "gps_segment": "1264316101-32",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 5.515130842076598e-21,
+      "l1_band_rms_strain": 3.760975265119321e-21,
+      "best_light_travel_shift_ms": 0.0,
+      "coherent_cross_corr": 0.039764,
+      "snr_coherent_2det": 11.723244,
+      "snr_incoherent_2det": 15.866274
+    },
+    {
+      "gps_segment": "1167556608-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 1.2272215298409663e-20,
+      "l1_band_rms_strain": 1.9017790958672785e-20,
+      "best_light_travel_shift_ms": 5.615,
+      "coherent_cross_corr": 0.010262,
+      "snr_coherent_2det": 3.744753,
+      "snr_incoherent_2det": 4.213587
+    },
+    {
+      "gps_segment": "1185386496-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 1.2383697488544184e-19,
+      "l1_band_rms_strain": 5.258510991442244e-21,
+      "best_light_travel_shift_ms": -1.465,
+      "coherent_cross_corr": 0.009578,
+      "snr_coherent_2det": 0.986339,
+      "snr_incoherent_2det": 0.987654
+    },
+    {
+      "gps_segment": "1186299904-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 6.086030641816641e-21,
+      "l1_band_rms_strain": 3.124384772385184e-21,
+      "best_light_travel_shift_ms": 0.488,
+      "coherent_cross_corr": 0.015144,
+      "snr_coherent_2det": 3.636073,
+      "snr_incoherent_2det": 4.080565
+    },
+    {
+      "gps_segment": "1186738176-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 6.623533127007125e-21,
+      "l1_band_rms_strain": 4.511896268042283e-21,
+      "best_light_travel_shift_ms": 0.488,
+      "coherent_cross_corr": 0.029705,
+      "snr_coherent_2det": 5.708961,
+      "snr_incoherent_2det": 5.922924
+    },
+    {
+      "gps_segment": "1187057664-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 3.662372658397846e-21,
+      "l1_band_rms_strain": 3.582549181928227e-21,
+      "best_light_travel_shift_ms": -0.488,
+      "coherent_cross_corr": 0.077086,
+      "snr_coherent_2det": 8.783566,
+      "snr_incoherent_2det": 10.229403
+    },
+    {
+      "gps_segment": "1187528704-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 1.0523125968411032e-20,
+      "l1_band_rms_strain": 2.9658026420591675e-21,
+      "best_light_travel_shift_ms": 0.0,
+      "coherent_cross_corr": 0.049639,
+      "snr_coherent_2det": 5.185373,
+      "snr_incoherent_2det": 5.190029
+    },
+    {
+      "gps_segment": "1239080960-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 1e-30,
+      "l1_band_rms_strain": 1.5811716978852751e-21,
+      "best_light_travel_shift_ms": -9.766,
+      "coherent_cross_corr": 0.0,
+      "snr_coherent_2det": 11.191309,
+      "snr_incoherent_2det": 15.826901
+    },
+    {
+      "gps_segment": "1242312704-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 5.282455025038562e-21,
+      "l1_band_rms_strain": 1.4933080261471295e-21,
+      "best_light_travel_shift_ms": -0.488,
+      "coherent_cross_corr": 0.058442,
+      "snr_coherent_2det": 12.161797,
+      "snr_incoherent_2det": 15.77802
+    },
+    {
+      "gps_segment": "1243533312-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 3.775058721288127e-21,
+      "l1_band_rms_strain": 3.739295565431814e-20,
+      "best_light_travel_shift_ms": 9.033,
+      "coherent_cross_corr": 0.005447,
+      "snr_coherent_2det": 2.19393,
+      "snr_incoherent_2det": 2.675939
+    },
+    {
+      "gps_segment": "1246486528-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 4.624762634858404e-21,
+      "l1_band_rms_strain": 3.913406818749312e-20,
+      "best_light_travel_shift_ms": -8.057,
+      "coherent_cross_corr": 0.003215,
+      "snr_coherent_2det": 1.164927,
+      "snr_incoherent_2det": 1.184212
+    },
+    {
+      "gps_segment": "1251008512-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 2.5831005414191814e-21,
+      "l1_band_rms_strain": 9.282216093842502e-22,
+      "best_light_travel_shift_ms": 0.0,
+      "coherent_cross_corr": 0.047275,
+      "snr_coherent_2det": 9.995413,
+      "snr_incoherent_2det": 12.672275
+    },
+    {
+      "gps_segment": "1126256640-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 6.97212009086035e-21,
+      "l1_band_rms_strain": 1.0978239379844023e-20,
+      "best_light_travel_shift_ms": 2.197,
+      "coherent_cross_corr": 0.011778,
+      "snr_coherent_2det": 1.444793,
+      "snr_incoherent_2det": 1.490234
+    },
+    {
+      "gps_segment": "1135132672-4096",
+      "sample_rate_hz": 4096.0,
+      "h1_band_rms_strain": 1e-30,
+      "l1_band_rms_strain": 6.705202003020078e-21,
+      "best_light_travel_shift_ms": -9.766,
+      "coherent_cross_corr": 0.0,
+      "snr_coherent_2det": 6.98433,
+      "snr_incoherent_2det": 9.877335
+    }
+  ]
+}
