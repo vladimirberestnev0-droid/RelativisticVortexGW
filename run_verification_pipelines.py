@@ -29,6 +29,7 @@ def main() -> None:
         root / "gw_coherent_pipeline" / "verify_layer3_et_stacking.py",
         root / "gw_coherent_pipeline" / "verify_phase_invariant_hilbert.py",
         root / "bns_postmerger_sim" / "short_time_eos_tracker.py",
+        root / "bns_postmerger_sim" / "validate_core_nr_waveforms.py",
         root / "gw_coherent_pipeline" / "bayesian_kappa_inference.py",
     ]
     gwosc_cache = Path(os.environ.get("GWOSC_CACHE_DIR", r"C:\Users\WB\Desktop\NavierStokesMathlib\simulations\cache"))

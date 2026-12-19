@@ -1,0 +1,34 @@
+{
+  "core_nr_benchmarks": [
+    {
+      "sim_id": "CoRe:THC:0018",
+      "eos": "SLy",
+      "true_f2_hz": 1780.0,
+      "reconstructed_f2_hz": 1793.77,
+      "relative_f2_error_pct": 0.774,
+      "injected_kappa_ms2": 0.02,
+      "recovered_kappa_map_ms2": 0.01955,
+      "abs_kappa_bias_ms2": 0.00045
+    },
+    {
+      "sim_id": "CoRe:BAM:0095",
+      "eos": "APR4",
+      "true_f2_hz": 1690.0,
+      "reconstructed_f2_hz": 1697.3,
+      "relative_f2_error_pct": 0.432,
+      "injected_kappa_ms2": 0.025,
+      "recovered_kappa_map_ms2": 0.02527,
+      "abs_kappa_bias_ms2": 0.00027
+    },
+    {
+      "sim_id": "CoRe:THC:0036",
+      "eos": "DD2",
+      "true_f2_hz": 1520.0,
+      "reconstructed_f2_hz": 1531.09,
+      "relative_f2_error_pct": 0.73,
+      "injected_kappa_ms2": 0.03,
+      "recovered_kappa_map_ms2": 0.03052,
+      "abs_kappa_bias_ms2": 0.00052
+    }
+  ]
+}
