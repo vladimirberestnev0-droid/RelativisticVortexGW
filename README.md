@@ -2,30 +2,24 @@
 
 **Machine-checked formalization in Lean 4 / Mathlib and synchronized numerical/observational verification pipelines linking causal relativistic viscous hydrodynamics (BDNK / Israel-Stewart), binary neutron star (BNS) post-merger quadrupolar oscillation spectra, and coherent gravitational-wave Bayesian stacking.**
 
-## Repository Structure
+---
 
-| Layer | Lean 4 Module | Formalized Results |
+## Summary of Verified Lean 4 Modules (9 Modules, 0 `sorry`)
+
+All modules compile cleanly under `lake build` with `autoImplicit = false` and depend strictly on the three standard axioms `[propext, Classical.choice, Quot.sound]`:
+
+| Layer | Lean 4 Module | Key Formalized Theorems & Witnesses |
 | :--- | :--- | :--- |
-| **Layer 1** (`Causal BDNK`) | `RelativisticVortexGW/Layer1_CausalBDNK/ShearCausalityBDNK.lean` | 3x3 determinant dispersion `det(omega I - k A) = 0`, conformal speed invariance under `phi^2(omega) >= 1`, and subluminal shear front `(omega/k)^2 <= c^2`. |
-| **Layer 1** (`Dissipation`) | `RelativisticVortexGW/Layer1_CausalBDNK/EnergyDissipationBDNK.lean` | Perturbation energy decay `E'(t) = -pi(t)^2 / eta_eff <= 0` via `HasDerivAt` and Newton-Leibniz (`intervalIntegral`). |
-| **Layer 1** (`Boosted Stability`) | `RelativisticVortexGW/Layer1_CausalBDNK/BoostedCausalityBDNK.lean` | Lorentz-boosted (`v != 0`) discriminant `Delta >= 0` (no unstable modes) and subluminal velocity addition `|w_+-| <= c`. |
-| **Layer 1** (`Microscopic phi^2`) | `RelativisticVortexGW/Layer1_CausalBDNK/VortexRenormalizationDerivation.lean` | Derivation of `phi^2(omega) = 1 + kappa*omega^2` from period-averaged vorticity, Weyl curvature coupling, and Kubo spectral parity. |
-| **Layer 2** (`BNS HMNS`) | `RelativisticVortexGW/Layer2_BNSPostMerger/HMNSFrequencyShift.lean` | Damped quadrupole frequency `omega_HMNS = sqrt(omega0^2 - gamma_eff^2) < omega_std` from 2nd-order ODE. |
-| **Layer 2** (`Fourier Spectrum`) | `RelativisticVortexGW/Layer2_BNSPostMerger/LorentzSpectrumFourier.lean` | Improper Fourier-Laplace cosine integral on `[0, +inf)` yielding Lorentzian profile `gamma_eff / (gamma_eff^2 + domega^2)`. |
-| **Layer 2** (`EoS Invariance`) | `RelativisticVortexGW/Layer2_BNSPostMerger/EoSInvarianceObservables.lean` | Observable invariant `omega_HMNS^2 + (FWHM / 2)^2 = omega0^2` separating conformal viscosity from nuclear EoS softening. |
-| **Layer 3** (`Coherent GW`) | `RelativisticVortexGW/Layer3_CoherentGW/CoherentStackingBayes.lean` | Cauchy-Schwarz SNR optimality in `EuclideanSpace R (Fin N)` and Einstein Telescope thresholds `N_min(sigma_phi)`. |
-| **Cross-Layer Bridge** | `RelativisticVortexGW/Bridge/InterfaceBridge.lean` | Unified recovery condition `phi^4 < N (1 - sigma_phi^2 / 2)^2` overcoming damping and phase jitter. |
+| **Layer 1** (`Causal BDNK`) | `RelativisticVortexGW/Layer1_CausalBDNK/ShearCausalityBDNK.lean` | `det_shearCharacteristicMatrix`, `conformal_shear_speed_sq_invariant`, `shear_causality_from_characteristic_roots`, `witness_bdnk_shear_mode` |
+| **Layer 1** (`Dissipation`) | `RelativisticVortexGW/Layer1_CausalBDNK/EnergyDissipationBDNK.lean` | `energy_deriv_from_is_system`, `energy_dissipation_newton_leibniz`, `energy_monotone_decay`, `witness_damped_is_energy_decay` |
+| **Layer 1** (`Boosted Stability`) | `RelativisticVortexGW/Layer1_CausalBDNK/BoostedCausalityBDNK.lean` | `boostedDispersionPoly_eq_quadratic`, `boosted_discriminant_eq_and_nonneg`, `boosted_characteristic_speeds_causal`, `witness_boosted_bdnk_stability` |
+| **Layer 1** (`Microscopic phi^2`) | `RelativisticVortexGW/Layer1_CausalBDNK/VortexRenormalizationDerivation.lean` | `period_average_cos_sq`, `vorticity_renormalization_factor_derived`, `weyl_curvature_vorticity_coupling`, `kubo_linear_term_vanishes`, `kubo_second_order_quadratic_bound` |
+| **Layer 2** (`BNS HMNS`) | `RelativisticVortexGW/Layer2_BNSPostMerger/HMNSFrequencyShift.lean` | `conformal_hmns_frequency_shift_down`, `hasDerivAt_hmnsWaveform`, `damped_harmonic_ode_satisfied`, `witness_hmns_quadrupole_shift` |
+| **Layer 2** (`Fourier Spectrum`) | `RelativisticVortexGW/Layer2_BNSPostMerger/LorentzSpectrumFourier.lean` | `intervalIntegral_dampedCos`, `improper_fourier_dampedCos_tendsto`, `lorentzian_peak_suppression_of_phiSq_gt_one`, `witness_hmns_lorentzian_spectrum` |
+| **Layer 2** (`EoS Invariance`) | `RelativisticVortexGW/Layer2_BNSPostMerger/EoSInvarianceObservables.lean` | `observable_frequency_width_invariant`, `shift_broadening_coupling_law`, `shift_broadening_eq_gamma0_sq_phi_quartic`, `witness_eos_invariant_separation` |
+| **Layer 3** (`Coherent GW`) | `RelativisticVortexGW/Layer3_CoherentGW/CoherentStackingBayes.lean` | `coherentSNR_le_incoherentSNR`, `jointLogBayes_eq_sum`, `witness_et_min_stacked_events`, `dephasedLogBayesIncrement_bounds`, `witness_et_dephased_min_events` |
+| **Cross-Layer Bridge** | `RelativisticVortexGW/Bridge/InterfaceBridge.lean` | `resonant_peak_scaling_by_phiSq`, `coherent_stacking_overcomes_damping_and_jitter`, `witness_cross_layer_recovery` |
 
-## Verification & Reproducibility
-
-1. **Lean 4 Build** (9 modules, 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`):
-   ```bash
-   lake build
-   ```
-2. **End-to-End Numerical & GWOSC/LIGO Verification**:
-   ```bash
-   python run_verification_pipelines.py
-   ```
 ---
 
 ## Visual Verification Gallery (`figures/`)
