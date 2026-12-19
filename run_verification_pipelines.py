@@ -42,7 +42,9 @@ def main() -> None:
     for jf in json_files:
         data = json.loads(jf.read_text(encoding="utf-8"))
         check_finite(data, jf.name)
-    print(f"[PASS] Full Lean 4 + Python + GWOSC pipeline verified ({len(json_files)} JSON reports, 0 NaN/Inf).")
+    print(">>> [4/4] Generating publication figures (PNG + PDF)")
+    subprocess.run([sys.executable, str(root / "plot_verification_figures.py")], check=True)
+    print(f"[PASS] Full Lean 4 + Python + GWOSC + Figures pipeline verified ({len(json_files)} JSON reports, 0 NaN/Inf).")
 
 if __name__ == "__main__":
     main()
