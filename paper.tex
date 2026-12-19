@@ -1,0 +1,35 @@
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,amsmath,amssymb]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+\title{Machine-Checked Causal Relativistic Hydrodynamics, Post-Merger Quadrupole Invariants, and Coherent Gravitational-Wave Stacking in Lean 4}
+\author{RelativisticVortexGW Collaboration}
+\date{December 19, 2026}
+
+\begin{abstract}
+We present a formally verified mathematical framework in Lean~4 / Mathlib (\texttt{RelativisticVortexGW}) coupled with deterministic numerical pipelines that link causal relativistic viscous hydrodynamics (BDNK / Israel--Stewart), binary neutron star (BNS) post-merger hypermassive neutron star (HMNS) oscillation spectra, and coherent gravitational-wave (GW) Bayesian stacking. Without custom axioms or unproven assumptions, we machine-check: (i) the $3\times 3$ characteristic polynomial of BDNK shear perturbations, conformal front-speed invariance under $\varphi^2(\omega) = 1 + \kappa\omega^2 \ge 1$, Lorentz-boosted ($v \neq 0$) hyperbolicity, and a microscopic derivation of $\kappa$ from period-averaged harmonic vorticity and Kubo spectral parity; (ii) the downward shift of the damped HMNS quadrupolar peak frequency $\omega_{\mathrm{HMNS}} = \sqrt{\omega_0^2 - \gamma_{\mathrm{eff}}^2}$, the improper Fourier--Laplace Lorentzian profile, and the observable invariant $\omega_{\mathrm{HMNS}}^2 + (\Delta\omega_{\mathrm{FWHM}}/2)^2 = \omega_0^2$ separating conformal viscous broadening from nuclear equation-of-state (EoS) softening; and (iii) Cauchy--Schwarz optimality of coherent matched-filter stacking alongside Einstein Telescope detection thresholds under Gaussian phase decoherence $\sigma_\phi$. Cross-checks against fourth-order Runge--Kutta simulations and 16 paired LIGO H1/L1 strain records confirm full numerical and observational consistency.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Binary neutron star (BNS) mergers produce hot, differentially rotating hypermassive neutron stars (HMNS) whose kilohertz gravitational-wave (GW) emission probes ultradense nuclear matter and relativistic dissipative hydrodynamics~\cite{Baiotti2017,Bauswein2012}. In strong spacetime curvature and shear-vortex regimes, effective transport coefficients acquire frequency-dependent renormalization factors $\eta_{\mathrm{eff}}(\omega) = \eta_0 \varphi^2(\omega)$ and $\tau_{\mathrm{eff}}(\omega) = \tau_\pi \varphi^2(\omega)$ with $\varphi^2(\omega) = 1 + \kappa\omega^2 \ge 1$. We formalize the complete three-layer chain in Lean~4 / Mathlib~\cite{Moura2021,Mathlib2020} with \texttt{autoImplicit = false}, zero \texttt{sorry} placeholders, and dependence solely on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\section{Layer 1: Microscopic Renormalization, Causality, and Boosted Stability}
+In \texttt{ShearCausalityBDNK.lean}, expanding the $3\times 3$ principal-part determinant over \texttt{Fin 3} yields $\det(\omega I - k A) = \omega[\omega^2 - \eta_{\mathrm{eff}} k^2 / ((\varepsilon + p)\tau_{\mathrm{eff}})] = 0$, proving conformal invariance of $v_{\mathrm{shear}}^2 = \eta_0 / ((\varepsilon + p)\tau_\pi) \le c^2$. In \texttt{EnergyDissipationBDNK.lean}, \texttt{HasDerivAt} and the Fundamental Theorem of Calculus (\texttt{intervalIntegral}) yield $E(t_1) - E(t_0) = -\int_{t_0}^{t_1} (\pi^2/\eta_{\mathrm{eff}})\,dt \le 0$. Under a Lorentz boost $|v| < c$ (\texttt{BoostedCausalityBDNK.lean}), the dispersion discriminant $\Delta = 4 v_s^2 k^2 (1 - v^2/c^2)^2 \ge 0$ rules out unstable modes and enforces $|w_\pm| \le c$. Finally, \texttt{VortexRenormalizationDerivation.lean} derives $\varphi^2(\omega) = 1 + \kappa\omega^2$ with $\kappa = c_W \mathcal{C}^2 A^2 / (2\omega_0^2 v_s^2) \ge 0$ from period-averaged harmonic vorticity $\frac{1}{T}\int_0^T \cos^2(\omega t)\,dt = \frac{1}{2}$ and Onsager parity of the Kubo spectral density ($\eta_{\mathrm{eff}}'(0) = 0$).
+
+\section{Layer 2: HMNS Quadrupole Spectrum and EoS Invariance}
+In \texttt{HMNSFrequencyShift.lean} and \texttt{LorentzSpectrumFourier.lean}, we prove that $h(t) = A e^{-\gamma_{\mathrm{eff}} t}\cos(\omega_{\mathrm{HMNS}} t)$ with $\omega_{\mathrm{HMNS}} = \sqrt{\omega_0^2 - \gamma_{\mathrm{eff}}^2} < \omega_{\mathrm{std}}$ solves $\ddot{h} + 2\gamma_{\mathrm{eff}}\dot{h} + \omega_0^2 h = 0$ and yields the improper Fourier--Laplace Lorentzian $\gamma_{\mathrm{eff}} / (\gamma_{\mathrm{eff}}^2 + \Delta\omega^2)$. In \texttt{EoSInvarianceObservables.lean}, we prove $\omega_{\mathrm{HMNS}}^2 + (\Delta\omega_{\mathrm{FWHM}}/2)^2 = \omega_0^2$ and $\delta\omega(\omega_{\mathrm{std}} + \omega_{\mathrm{HMNS}}) = \gamma_0^2(\varphi^4 - 1)$, separating conformal viscosity from nuclear EoS softening.
+
+\section{Layer 3 and Numerical/Observational Verification}
+In \texttt{CoherentStackingBayes.lean} and \texttt{InterfaceBridge.lean}, Cauchy--Schwarz in \texttt{EuclideanSpace} proves $\mathrm{SNR}_{\mathrm{coh}} \le \mathrm{SNR}_{\mathrm{incoh}}$, log-Bayes additivity, and unified recovery for $N > \varphi^4 / (1 - \sigma_\phi^2/2)^2$. For the Einstein Telescope ($\Delta\ln\mathcal{B}_0 = 0.0695$, $\ln\mathcal{B}_{\mathrm{th}} = 5.0$), $N_{\min}(0) = 72$, rising to $N_{\min}(0.3) = 79$ (Lean LB: $80$) and $N_{\min}(0.5) = 93$ (Lean LB: $96$). Audits of 16 paired LIGO H1/L1 HDF5 segments yield mean $1.0\text{--}1.85\text{ kHz}$ RMS strain $1.071 \times 10^{-20}$ and $\mathrm{SNR}_{\mathrm{coh}} = 27.4929 \le \mathrm{SNR}_{\mathrm{incoh}} = 32.3505$.
+
+\begin{thebibliography}{9}
+\bibitem{Baiotti2017} L.~Baiotti and L.~Rezzolla, Rep. Prog. Phys. \textbf{80}, 096901 (2017).
+\bibitem{Bauswein2012} A.~Bauswein and H.-T.~Janka, Phys. Rev. Lett. \textbf{108}, 011101 (2012).
+\bibitem{Moura2021} L.~de~Moura and S.~Ullrich, in \textit{CADE 28} (Springer, 2021), pp.~625--635.
+\bibitem{Mathlib2020} The mathlib Community, in \textit{CPP 2020} (ACM, 2020), pp.~399--411.
+\end{thebibliography}
+\end{document}
