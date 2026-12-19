@@ -1,0 +1,195 @@
+{
+  "bbh_null_test": {
+    "bbh_pairs_tested": 15,
+    "delay_trials_per_pair": 81,
+    "expected_white_noise_max_z": 2.9646,
+    "median_bbh_z_score": 1.936,
+    "iqr_bbh_z_score": [
+      0.9604,
+      6.195
+    ],
+    "mean_bbh_z_score": 3.8476,
+    "max_bbh_z_score": 10.9429,
+    "highlighted_bbh": [
+      {
+        "event": "GW190521",
+        "gps_start": "1242440920",
+        "class": "BBH",
+        "h1_rms_1_185khz": 3.71520667269082e-21,
+        "l1_rms_1_185khz": 1.576979371423414e-21,
+        "max_coherent_corr": 0.085596,
+        "coherent_z_score": 10.9429
+      },
+      {
+        "event": "GW190521_32s",
+        "gps_start": "1242442952",
+        "class": "BBH",
+        "h1_rms_1_185khz": 3.71520667269082e-21,
+        "l1_rms_1_185khz": 1.576979371423414e-21,
+        "max_coherent_corr": 0.085596,
+        "coherent_z_score": 10.9429
+      },
+      {
+        "event": "GW150914",
+        "gps_start": "1126256640",
+        "class": "BBH",
+        "h1_rms_1_185khz": 6.97212009086035e-21,
+        "l1_rms_1_185khz": 1.0978239379844023e-20,
+        "max_coherent_corr": 0.011778,
+        "coherent_z_score": 1.5058
+      }
+    ]
+  },
+  "o2_noise_floor_and_kappa_limit": {
+    "calibration_segment": "LIGO_O2_Background_1187057664",
+    "gps_start": "1187057664",
+    "segment_note": "Off-source LIGO O2 background noise floor (~13.5 h post-GW170817 coalescence)",
+    "network_band_rms_strain": 3.6226807843028835e-21,
+    "estimated_asd_hz_inv_sqrt": 1.7572582966560256e-22,
+    "f_hmns_hz": 1550.0,
+    "omega_hmns_rad_s": 9738.94,
+    "inviscid_nr_snr_at_40mpc": 0.2699,
+    "ligo_o2_90cl_snr_threshold": 5.0,
+    "single_event_below_threshold": true,
+    "phi_sq_upper_coherence": 10.0,
+    "kappa_upper_limit_s2": 9.48897661582768e-08,
+    "kappa_upper_limit_ms2": 0.09489
+  },
+  "all_bbh_segments": [
+    {
+      "event": "GW190521",
+      "gps_start": "1242440920",
+      "class": "BBH",
+      "h1_rms_1_185khz": 3.71520667269082e-21,
+      "l1_rms_1_185khz": 1.576979371423414e-21,
+      "max_coherent_corr": 0.085596,
+      "coherent_z_score": 10.9429
+    },
+    {
+      "event": "GW190521_32s",
+      "gps_start": "1242442952",
+      "class": "BBH",
+      "h1_rms_1_185khz": 3.71520667269082e-21,
+      "l1_rms_1_185khz": 1.576979371423414e-21,
+      "max_coherent_corr": 0.085596,
+      "coherent_z_score": 10.9429
+    },
+    {
+      "event": "GW200129",
+      "gps_start": "1264316101",
+      "class": "BBH",
+      "h1_rms_1_185khz": 5.515130842076598e-21,
+      "l1_rms_1_185khz": 3.760975265119321e-21,
+      "max_coherent_corr": 0.039764,
+      "coherent_z_score": 5.0836
+    },
+    {
+      "event": "GW170104",
+      "gps_start": "1167556608",
+      "class": "BBH",
+      "h1_rms_1_185khz": 1.2272215298409663e-20,
+      "l1_rms_1_185khz": 1.9017790958672785e-20,
+      "max_coherent_corr": 0.010262,
+      "coherent_z_score": 1.312
+    },
+    {
+      "event": "GW170729",
+      "gps_start": "1185386496",
+      "class": "BBH",
+      "h1_rms_1_185khz": 1.2383697488544184e-19,
+      "l1_rms_1_185khz": 5.258510991442244e-21,
+      "max_coherent_corr": 0.009578,
+      "coherent_z_score": 1.2244
+    },
+    {
+      "event": "GW170809",
+      "gps_start": "1186299904",
+      "class": "BBH",
+      "h1_rms_1_185khz": 6.086030641816641e-21,
+      "l1_rms_1_185khz": 3.124384772385184e-21,
+      "max_coherent_corr": 0.015144,
+      "coherent_z_score": 1.936
+    },
+    {
+      "event": "GW170814",
+      "gps_start": "1186738176",
+      "class": "BBH",
+      "h1_rms_1_185khz": 6.623533127007125e-21,
+      "l1_rms_1_185khz": 4.511896268042283e-21,
+      "max_coherent_corr": 0.029705,
+      "coherent_z_score": 3.7977
+    },
+    {
+      "event": "GW170823",
+      "gps_start": "1187528704",
+      "class": "BBH",
+      "h1_rms_1_185khz": 1.0523125968411032e-20,
+      "l1_rms_1_185khz": 2.9658026420591675e-21,
+      "max_coherent_corr": 0.049639,
+      "coherent_z_score": 6.346
+    },
+    {
+      "event": "GW190412",
+      "gps_start": "1239080960",
+      "class": "BBH",
+      "h1_rms_1_185khz": 1e-30,
+      "l1_rms_1_185khz": 1.5811716978852751e-21,
+      "max_coherent_corr": 0.0,
+      "coherent_z_score": 0.0
+    },
+    {
+      "event": "GW190519",
+      "gps_start": "1242312704",
+      "class": "BBH",
+      "h1_rms_1_185khz": 5.282455025038562e-21,
+      "l1_rms_1_185khz": 1.4933080261471295e-21,
+      "max_coherent_corr": 0.058442,
+      "coherent_z_score": 7.4715
+    },
+    {
+      "event": "GW190602",
+      "gps_start": "1243533312",
+      "class": "BBH",
+      "h1_rms_1_185khz": 3.775058721288127e-21,
+      "l1_rms_1_185khz": 3.739295565431814e-20,
+      "max_coherent_corr": 0.005447,
+      "coherent_z_score": 0.6964
+    },
+    {
+      "event": "GW190706",
+      "gps_start": "1246486528",
+      "class": "BBH",
+      "h1_rms_1_185khz": 4.624762634858404e-21,
+      "l1_rms_1_185khz": 3.913406818749312e-20,
+      "max_coherent_corr": 0.003215,
+      "coherent_z_score": 0.4111
+    },
+    {
+      "event": "GW190828",
+      "gps_start": "1251008512",
+      "class": "BBH",
+      "h1_rms_1_185khz": 2.5831005414191814e-21,
+      "l1_rms_1_185khz": 9.282216093842502e-22,
+      "max_coherent_corr": 0.047275,
+      "coherent_z_score": 6.0439
+    },
+    {
+      "event": "GW150914",
+      "gps_start": "1126256640",
+      "class": "BBH",
+      "h1_rms_1_185khz": 6.97212009086035e-21,
+      "l1_rms_1_185khz": 1.0978239379844023e-20,
+      "max_coherent_corr": 0.011778,
+      "coherent_z_score": 1.5058
+    },
+    {
+      "event": "GW151226",
+      "gps_start": "1135132672",
+      "class": "BBH",
+      "h1_rms_1_185khz": 1e-30,
+      "l1_rms_1_185khz": 6.705202003020078e-21,
+      "max_coherent_corr": 0.0,
+      "coherent_z_score": 0.0
+    }
+  ]
+}

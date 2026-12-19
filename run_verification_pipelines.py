@@ -30,6 +30,7 @@ def main() -> None:
     gwosc_cache = Path(r"C:\Users\WB\Desktop\NavierStokesMathlib\simulations\cache")
     if gwosc_cache.exists():
         scripts.append(root / "gw_coherent_pipeline" / "analyze_gwosc_hdf5_cache.py")
+        scripts.append(root / "gw_coherent_pipeline" / "test_bbh_null_and_bns_limits.py")
 
     for script in scripts:
         print(f"    -> Executing {script.relative_to(root)}")
